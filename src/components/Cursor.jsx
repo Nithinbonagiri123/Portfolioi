@@ -11,12 +11,9 @@ export default function Cursor() {
     const ring = ringRef.current;
 
     const onMove = (e) => {
-      dot.style.left = e.clientX + 'px';
-      dot.style.top = e.clientY + 'px';
-      requestAnimationFrame(() => {
-        ring.style.left = e.clientX + 'px';
-        ring.style.top = e.clientY + 'px';
-      });
+      const t = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      dot.style.transform = t;
+      ring.style.transform = t;
     };
 
     const onOver = (e) => {
@@ -33,6 +30,7 @@ export default function Cursor() {
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseover', onOver);
     document.addEventListener('mouseout', onOut);
+
     return () => {
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseover', onOver);

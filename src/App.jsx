@@ -1,51 +1,54 @@
+import SmoothScroll from './components/SmoothScroll';
 import Cursor from './components/Cursor';
-import MeshBackground from './components/MeshBackground';
+import Atmosphere from './components/Atmosphere';
+import BrowserTabs from './components/BrowserTabs';
 import Marquee from './components/Marquee';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import Stats from './components/Stats';
+import AboutSticky from './components/AboutSticky';
 import Work from './components/Work';
+import Approach from './components/Approach';
 import Stack from './components/Stack';
-import About from './components/About';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-const TOP_MARQUEE =
-  '★ FULL STACK ENGINEER ★ AVAILABLE FOR HIRE ★ DUBLIN, IRELAND ★ REACT · NODE.JS · AWS ★ STAMP 1G ★ FULL STACK ENGINEER ★ AVAILABLE FOR HIRE ★ DUBLIN, IRELAND ★ REACT · NODE.JS · AWS ★ STAMP 1G ★';
+const TOP_TICKER = [
+  'Engineered at altitude',
+  'Available · Dublin, IE',
+  'React · Node.js · AWS',
+  'Stamp 1G · No sponsorship',
+  'Open to senior roles',
+];
 
-const BOTTOM_MARQUEE =
-  '☆ AVAILABLE FOR HIRE ☆ DUBLIN ☆ FULL STACK ☆ AWS ☆ NEXT.JS ☆ NODE.JS ☆ TERRAFORM ☆ AVAILABLE FOR HIRE ☆ DUBLIN ☆ FULL STACK ☆ AWS ☆ NEXT.JS ☆ NODE.JS ☆ TERRAFORM ☆';
+const CLIENT_TICKER = [
+  'Abbey Blue Group',
+  'Confidence built across 8 SMB clients',
+  'Logistics · Retail · Digital',
+  'Hybrid cloud security · Zero-trust',
+  'Three years shipping production AWS',
+];
 
 export default function App() {
   return (
     <>
-      <MeshBackground />
+      <Atmosphere />
+      <SmoothScroll />
       <Cursor />
 
       <div className="relative" style={{ zIndex: 2 }}>
-        <Marquee
-          text={TOP_MARQUEE}
-          background="var(--neon-yellow)"
-          color="var(--ink)"
-          borderColor="var(--ink)"
-        />
-
+        <BrowserTabs />
+        <Marquee items={TOP_TICKER} divider="✦" tone="gold" />
         <Nav />
         <Hero />
-        <Stats />
+        <AboutSticky />
+        <Marquee items={CLIENT_TICKER} divider="◆" tone="cream" />
         <Work />
+        <Approach />
         <Stack />
-        <About />
+        <FAQ />
         <Contact />
         <Footer />
-
-        <Marquee
-          text={BOTTOM_MARQUEE}
-          background="var(--neon-pink)"
-          color="var(--paper)"
-          borderColor="var(--ink)"
-          borderTop
-        />
       </div>
     </>
   );
